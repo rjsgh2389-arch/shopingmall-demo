@@ -257,7 +257,7 @@ function ProductDetail() {
                 <div className="pd-tab-panel">
                   <div className="pd-hero">
                     <p className="pd-hero-tag">PRODUCT STORY</p>
-                    <h2>스타일과 실용성을 함께 담은 쇼핑몰 데모 상품</h2>
+                    <h2>홈트레이닝에 최적화된 프리미엄 피트니스 장비</h2>
                     <p>
                       {product.description ||
                         '상세 설명이 등록되지 않은 상품입니다. 관리자 페이지에서 상품 설명을 추가할 수 있습니다.'}

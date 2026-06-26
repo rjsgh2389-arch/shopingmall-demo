@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import Header from '../components/Header'
 import { fetchAllProducts } from '../api/products'
 import { useAuth } from '../context/AuthContext'
@@ -7,41 +7,71 @@ import './Home.css'
 
 function Home() {
   const { isLoggedIn, user, loading: authLoading } = useAuth()
+  const [searchParams] = useSearchParams()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  const activeCategory = searchParams.get('cat') || ''
+  const searchQuery = searchParams.get('q') || ''
+
+  const filteredProducts = useMemo(() => {
+    if (!searchQuery) {
+      return products
+    }
+
+    const keyword = searchQuery.toLowerCase()
+    return products.filter(
+      (product) =>
+        product.name.toLowerCase().includes(keyword) ||
+        product.category?.toLowerCase().includes(keyword) ||
+        product.description?.toLowerCase().includes(keyword),
+    )
+  }, [products, searchQuery])
+
+  const sectionTitle = searchQuery
+    ? `"${searchQuery}" 검색 결과`
+    : activeCategory
+      ? `${activeCategory} 상품`
+      : '전체 상품'
+
+  useEffect(() => {
+    if (!loading && (activeCategory || searchQuery)) {
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [activeCategory, searchQuery, loading])
+
   useEffect(() => {
     const loadProducts = async () => {
+      setLoading(true)
+      setError('')
+
       try {
-        const data = await fetchAllProducts()
+        const data = await fetchAllProducts(activeCategory || undefined)
         setProducts(data)
       } catch (err) {
         setError(err.message)
+        setProducts([])
       } finally {
         setLoading(false)
       }
     }
 
     loadProducts()
-  }, [])
+  }, [activeCategory])
 
   return (
     <div className="page">
       <Header />
 
-      <div className="breadcrumb">
-        <Link to="/">홈</Link>
-      </div>
-
       <main className="page-main home-main">
-        <h1 className="page-title">SHOPPING MALL</h1>
+        <h1 className="page-title">W CONCEPT</h1>
         <p className="page-description">
           {authLoading
             ? '유저 정보를 불러오는 중...'
             : isLoggedIn
-              ? `${user.name}님, 쇼핑몰 데모에 오신 것을 환영합니다.`
-              : '쇼핑몰 데모에 오신 것을 환영합니다.'}
+              ? `${user.name}님, W CONCEPT에 오신 것을 환영합니다.`
+              : 'W CONCEPT에 오신 것을 환영합니다.'}
         </p>
 
         <div className="home-actions">
@@ -57,22 +87,30 @@ function Home() {
           )}
         </div>
 
-        <section className="home-products">
+        <section className="home-products" id="products">
           <div className="home-products-header">
-            <h2>전체 상품</h2>
-            <span>{loading ? '불러오는 중...' : `총 ${products.length}개`}</span>
+            <h2>{sectionTitle}</h2>
+            {(activeCategory || searchQuery) && (
+              <Link to="/" className="home-products-reset">
+                전체 보기
+              </Link>
+            )}
           </div>
 
           {loading && <p className="home-products-message">상품을 불러오는 중...</p>}
           {error && <p className="home-products-message error">{error}</p>}
 
-          {!loading && !error && products.length === 0 && (
-            <p className="home-products-message">등록된 상품이 없습니다.</p>
+          {!loading && !error && filteredProducts.length === 0 && (
+            <p className="home-products-message">
+              {activeCategory || searchQuery
+                ? '조건에 맞는 상품이 없습니다.'
+                : '등록된 상품이 없습니다.'}
+            </p>
           )}
 
-          {!loading && !error && products.length > 0 && (
+          {!loading && !error && filteredProducts.length > 0 && (
             <ul className="product-grid">
-              {products.map((product) => (
+              {filteredProducts.map((product) => (
                 <li key={product._id}>
                   <Link to={`/products/${product._id}`} className="product-card">
                     <div className="product-card-image-wrap">

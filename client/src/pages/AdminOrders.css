@@ -71,10 +71,14 @@
   width: 100%;
   min-width: 150px;
   padding: 8px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #ececec;
   background: #fff;
-  border-radius: 6px;
   cursor: pointer;
+}
+
+.admin-orders-status-select:focus {
+  outline: none;
+  border-color: #111;
 }
 
 .admin-pagination {

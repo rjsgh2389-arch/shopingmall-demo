@@ -18,25 +18,22 @@ function AdminLayout({ children }) {
       <header className="admin-topbar">
         <div className="admin-topbar-left">
           <Link to="/admin" className="admin-brand">
-            <span className="admin-brand-icon">N</span>
-            <span>스마트스토어센터</span>
+            <span className="admin-brand-logo">W CONCEPT</span>
+            <span className="admin-brand-sub">ADMIN</span>
           </Link>
           <nav className="admin-topbar-links">
-            <a href="#partner">쇼핑파트너센터</a>
-            <a href="#solution">커머스솔루션마켓</a>
-            <a href="#ads">광고센터</a>
+            <Link to="/">쇼핑몰</Link>
+            <Link to="/admin/products">상품관리</Link>
+            <Link to="/admin/orders">주문관리</Link>
           </nav>
         </div>
         <div className="admin-topbar-right">
           <span className="admin-user-email">{user?.email}</span>
-          <Link to="/" className="admin-main-link">
+          <Link to="/" className="admin-text-link">
             쇼핑몰 메인
           </Link>
-          <button type="button" className="admin-store-select">
-            쇼핑몰 데모
-            <span className="admin-chevron">▼</span>
-          </button>
-          <button type="button" className="admin-logout-btn" onClick={handleLogout}>
+          <span className="admin-store-label">W CONCEPT</span>
+          <button type="button" className="admin-text-link" onClick={handleLogout}>
             로그아웃
           </button>
         </div>
@@ -47,7 +44,7 @@ function AdminLayout({ children }) {
           <div className="admin-store-profile">
             <div className="admin-store-avatar">{storeInitial}</div>
             <div className="admin-store-info">
-              <strong>쇼핑몰 데모</strong>
+              <strong>W CONCEPT</strong>
               <span>통합 매니저</span>
             </div>
           </div>

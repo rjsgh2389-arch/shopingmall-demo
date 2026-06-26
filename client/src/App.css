@@ -157,14 +157,135 @@ select {
   gap: 18px;
 }
 
-.main-nav a {
+.main-nav a,
+.main-nav-link {
+  padding: 0;
+  border: none;
+  background: transparent;
   font-size: 14px;
   color: #222;
   white-space: nowrap;
+  cursor: pointer;
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav-link:hover {
   text-decoration: underline;
+}
+
+.menu-button.open span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.menu-button.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button.open span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+.menu-button span {
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.header-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.header-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.header-menu-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, 88vw);
+  height: 100%;
+  background: #fff;
+  border-right: 1px solid #ececec;
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.08);
+}
+
+.header-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 20px;
+  border-bottom: 1px solid #ececec;
+}
+
+.header-menu-head strong {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.header-menu-close {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.header-menu-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.header-menu-item {
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: #111;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.header-menu-item:hover {
+  background: #fafafa;
+}
+
+.header-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px 24px;
+  border-top: 1px solid #ececec;
+}
+
+.header-menu-links a,
+.header-menu-links button {
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.header-menu-links a:hover,
+.header-menu-links button:hover {
+  color: #111;
 }
 
 .header-search {

@@ -1,31 +1,66 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { fetchCategories } from '../api/products'
+import { PRODUCT_CATEGORIES } from '../constants/productCategories'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 
-const NAV_ITEMS = [
-  '여름잡화',
-  '베스트',
-  '단독',
-  '세일',
-  '신상',
-  '추천',
-  '발견',
-  '여성',
-  '액티브',
-  '뷰티',
-  '라이프',
-  '키즈',
-  '남성',
-]
-
 function Header() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { isLoggedIn, user, logout } = useAuth()
   const { cartCount } = useCart()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [categories, setCategories] = useState(PRODUCT_CATEGORIES)
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname, location.search])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        const data = await fetchCategories()
+        if (data.length > 0) {
+          setCategories(data)
+        }
+      } catch {
+        setCategories(PRODUCT_CATEGORIES)
+      }
+    }
+
+    loadCategories()
+  }, [])
 
   const handleLogout = () => {
     logout()
     navigate('/')
+  }
+
+  const handleCategoryClick = (category) => {
+    navigate(`/?cat=${encodeURIComponent(category)}`)
+    setMenuOpen(false)
+  }
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault()
+    const query = searchQuery.trim()
+
+    if (!query) {
+      navigate('/')
+      return
+    }
+
+    navigate(`/?q=${encodeURIComponent(query)}`)
+    setMenuOpen(false)
   }
 
   return (
@@ -93,30 +128,111 @@ function Header() {
       </div>
 
       <div className="header-nav">
-        <button type="button" className="menu-button" aria-label="메뉴">
+        <button
+          type="button"
+          className={`menu-button ${menuOpen ? 'open' : ''}`}
+          aria-label="메뉴"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
           <span />
           <span />
           <span />
         </button>
 
         <nav className="main-nav">
-          {NAV_ITEMS.map((item) => (
-            <a key={item} href="#">
+          {categories.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className="main-nav-link"
+              onClick={() => handleCategoryClick(item)}
+            >
               {item}
-            </a>
+            </button>
           ))}
         </nav>
       </div>
 
-      <div className="header-search">
-        <input type="search" placeholder="액티브위크 ~90%+30% 쿠폰" />
-        <button type="button" aria-label="검색">
+      <form className="header-search" onSubmit={handleSearchSubmit}>
+        <input
+          type="search"
+          placeholder="덤벨, 랙, 홈짐 장비 검색"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+        />
+        <button type="submit" aria-label="검색">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
         </button>
-      </div>
+      </form>
+
+      {menuOpen && (
+        <div className="header-menu">
+          <button
+            type="button"
+            className="header-menu-backdrop"
+            aria-label="메뉴 닫기"
+            onClick={() => setMenuOpen(false)}
+          />
+          <aside className="header-menu-panel" aria-label="전체 메뉴">
+            <div className="header-menu-head">
+              <strong>W CONCEPT</strong>
+              <button type="button" className="header-menu-close" onClick={() => setMenuOpen(false)}>
+                닫기
+              </button>
+            </div>
+
+            <nav className="header-menu-nav">
+              {categories.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className="header-menu-item"
+                  onClick={() => handleCategoryClick(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </nav>
+
+            <div className="header-menu-links">
+              <Link to="/" onClick={() => setMenuOpen(false)}>
+                홈
+              </Link>
+              <Link to="/cart" onClick={() => setMenuOpen(false)}>
+                장바구니
+              </Link>
+              {isLoggedIn ? (
+                <>
+                  <Link to="/orders" onClick={() => setMenuOpen(false)}>
+                    주문목록
+                  </Link>
+                  {user.user_type === 'admin' && (
+                    <Link to="/admin" onClick={() => setMenuOpen(false)}>
+                      관리자
+                    </Link>
+                  )}
+                  <button type="button" onClick={handleLogout}>
+                    로그아웃
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" onClick={() => setMenuOpen(false)}>
+                    로그인
+                  </Link>
+                  <Link to="/signup" onClick={() => setMenuOpen(false)}>
+                    회원가입
+                  </Link>
+                </>
+              )}
+            </div>
+          </aside>
+        </div>
+      )}
     </header>
   )
 }

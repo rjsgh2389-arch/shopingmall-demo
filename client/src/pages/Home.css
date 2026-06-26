@@ -22,6 +22,17 @@
   font-weight: 700;
 }
 
+.home-products-reset {
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-products-reset:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
 .home-products-header span {
   color: #666;
   font-size: 14px;

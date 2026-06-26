@@ -1,6 +1,14 @@
 const mongoose = require('mongoose');
 
-const PRODUCT_CATEGORIES = ['상의', '하의', '아우터', '신발', '가방', '액세서리'];
+const PRODUCT_CATEGORIES = [
+  '덤벨·케틀벨',
+  '바벨·플레이트',
+  '랙·벤치',
+  '유산소',
+  '요가·필라테스',
+  '홈짐·머신',
+  '보호대·액세서리',
+];
 
 const productSchema = new mongoose.Schema(
   {
