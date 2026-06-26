@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment (secrets)
+.env
+.env.local
+.env.*.local
+
+# Build output
+client/dist/
+
+# Logs & caches
+*.log
+npm-debug.log*
+client/node_modules/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sw?
+
+# Local dev helpers (optional — keep in repo if you use them)
+# start-shopping-mall.bat
+# stop-shopping-mall.bat

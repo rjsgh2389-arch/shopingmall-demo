@@ -1,0 +1,421 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  color: #111;
+  background: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.site-header {
+  border-bottom: 1px solid #ececec;
+}
+
+.header-top,
+.header-nav,
+.header-search,
+.breadcrumb,
+.page-main {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  padding-bottom: 18px;
+}
+
+.site-logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.user-greeting {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.text-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+
+.icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart-button span {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 16px;
+}
+
+.menu-button {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: #111;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.main-nav a {
+  font-size: 14px;
+  color: #222;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-bottom: 24px;
+}
+
+.header-search input {
+  width: min(100%, 320px);
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid #111;
+  outline: none;
+  text-align: left;
+  background: transparent;
+}
+
+.header-search input::placeholder {
+  color: #999;
+  font-size: 13px;
+}
+
+.header-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header-search svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.8;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 28px;
+  padding-bottom: 48px;
+  color: #666;
+  font-size: 13px;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.page-main {
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.page-description {
+  margin: 0 0 32px;
+  color: #666;
+  font-size: 15px;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 14px 28px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.primary-button:hover {
+  background: #fff;
+  color: #111;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 14px 28px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.secondary-button:hover {
+  background: #111;
+  color: #fff;
+}
+
+.primary-button.full-width {
+  width: 100%;
+  min-width: 0;
+}
+
+.signup-main {
+  max-width: 480px;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.optional-text {
+  color: #999;
+  font-weight: 400;
+}
+
+.form-row input,
+.form-row select {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid #cfcfcf;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  transition: border-color 0.2s;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  border-bottom-color: #111;
+}
+
+.form-row input::placeholder {
+  color: #aaa;
+}
+
+.form-row select {
+  cursor: pointer;
+}
+
+.field-hint {
+  margin: 0;
+  color: #999;
+  font-size: 12px;
+}
+
+.form-message {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.form-message.error {
+  background: #fff5f5;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+}
+
+.form-message.success {
+  background: #f4fff7;
+  color: #1e7e34;
+  border: 1px solid #c3e6cb;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: #666;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.text-link:hover {
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .header-top,
+  .header-nav,
+  .header-search,
+  .breadcrumb,
+  .page-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-logo {
+    font-size: 22px;
+  }
+
+  .main-nav {
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+  }
+
+  .header-search {
+    justify-content: stretch;
+  }
+
+  .header-search input {
+    width: 100%;
+  }
+}
